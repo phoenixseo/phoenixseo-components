@@ -1,0 +1,23 @@
+{
+  "note": "A list of dates: date as YYYY-MM-DD goes into a time element and is printed in the site's date format; title, optional time, place, description and link. Rows without title and date are skipped.",
+  "capabilities": ["custom-markup", "repeater", "semantics"],
+  "data": {
+    "heading": "What is coming up",
+    "intro": "The list is shown in the order you enter it.",
+    "events": [
+      {
+        "date": "2027-02-18",
+        "time": "19:00",
+        "title": "Open house evening",
+        "location": "Lübeck",
+        "description": "Short talks, then time for questions.",
+        "link": { "title": "Register now", "url": "#events", "target": "" }
+      },
+      {
+        "date": "2027-03-12",
+        "title": "Workshop",
+        "location": "Online"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+/**
+ * Gallery: images in a responsive grid with optional captions.
+ *
+ * The column count lives in a custom property, so a theme can change it in
+ * one rule: `.sdc-gallery { --sdc-gallery-cols: 4; }`. Every tile crops to a
+ * landscape frame so rows of mixed images still line up.
+ */
+
+.sdc-gallery {
+	--sdc-gallery-cols: 3;
+	--sdc-gallery-gap: 1rem;
+	--sdc-gallery-radius: 0.75rem;
+	--sdc-gallery-focus: var(--wp--preset--color--primary, #0f766e);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-gallery--cols-2 {
+	--sdc-gallery-cols: 2;
+}
+
+.sdc-gallery--cols-3 {
+	--sdc-gallery-cols: 3;
+}
+
+.sdc-gallery--cols-4 {
+	--sdc-gallery-cols: 4;
+}
+
+.sdc-gallery__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-gallery__intro {
+	margin: 0 0 1.5rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-gallery__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--sdc-gallery-cols), minmax(0, 1fr));
+	gap: var(--sdc-gallery-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sdc-gallery__item {
+	min-width: 0;
+}
+
+.sdc-gallery__figure {
+	margin: 0;
+}
+
+.sdc-gallery__link {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--sdc-gallery-radius);
+}
+
+.sdc-gallery__link:focus-visible {
+	outline: 2px solid var(--sdc-gallery-focus);
+	outline-offset: 3px;
+}
+
+.sdc-gallery__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.sdc-gallery__caption {
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	opacity: 0.85;
+}
+
+@media (max-width: 48rem) {
+	.sdc-gallery__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 28rem) {
+	.sdc-gallery__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sdc-gallery__link {
+		transition: transform 160ms ease;
+	}
+
+	.sdc-gallery__link:hover {
+		transform: translateY(-2px);
+	}
+}

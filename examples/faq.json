@@ -1,6 +1,6 @@
 {
-  "note": "A repeater with two subfields, printed by the generic output: an accordion of details elements that works without JavaScript.",
-  "capabilities": ["definition-only", "repeater", "semantics"],
+  "note": "An accordion of details elements that works without JavaScript: questions and answers, each row its own disclosure. Empty questions are skipped.",
+  "capabilities": ["custom-markup", "repeater", "semantics"],
   "data": {
     "heading": "Questions about the component",
     "items": [

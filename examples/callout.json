@@ -1,0 +1,10 @@
+{
+  "note": "A highlighted note inside the text flow: information, tip or warning chosen with a select field, with an optional heading and link. The accent colours are CSS variables.",
+  "capabilities": ["custom-markup", "theming"],
+  "data": {
+    "tone": "tip",
+    "heading": "Good to know",
+    "text": "Text in images always needs a description for screen readers.",
+    "link": { "title": "Read more", "url": "#callout", "target": "" }
+  }
+}

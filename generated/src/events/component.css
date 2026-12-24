@@ -1,0 +1,104 @@
+/**
+ * Events: a list of dates, each with its facts beside it.
+ *
+ * Date and body sit in two columns on wide screens; below 44rem the date
+ * moves above the title. The accent colour of the rule and the link comes
+ * from `--sdc-events-accent`.
+ */
+
+.sdc-events {
+	--sdc-events-accent: var(--wp--preset--color--primary, #0f766e);
+	--sdc-events-rule: color-mix(in srgb, currentColor 14%, transparent);
+	--sdc-events-gap: 1rem;
+
+	margin: 0 0 2rem;
+}
+
+.sdc-events__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-events__intro {
+	margin: 0 0 1.5rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-events__list {
+	display: grid;
+	gap: var(--sdc-events-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sdc-events__item {
+	display: grid;
+	grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+	gap: 0.35rem 1.5rem;
+	align-items: start;
+	padding: 1.25rem;
+	border: 1px solid var(--sdc-events-rule);
+	border-left: 3px solid var(--sdc-events-accent);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.sdc-events__when {
+	margin: 0;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.sdc-events__date,
+.sdc-events__time {
+	display: block;
+}
+
+.sdc-events__time {
+	font-weight: 400;
+	opacity: 0.8;
+}
+
+.sdc-events__body {
+	min-width: 0;
+}
+
+.sdc-events__title {
+	margin: 0;
+	font-size: 1.125rem;
+	line-height: 1.35;
+}
+
+.sdc-events__place {
+	margin: 0.3rem 0 0;
+	font-size: 0.9375rem;
+	opacity: 0.8;
+}
+
+.sdc-events__text {
+	margin: 0.5rem 0 0;
+	line-height: 1.6;
+}
+
+.sdc-events__actions {
+	margin: 0.75rem 0 0;
+}
+
+.sdc-events__link {
+	color: var(--sdc-events-accent);
+	font-weight: 600;
+}
+
+.sdc-events__link:focus-visible {
+	outline: 2px solid var(--sdc-events-accent);
+	outline-offset: 3px;
+}
+
+@media (max-width: 44rem) {
+	.sdc-events__item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

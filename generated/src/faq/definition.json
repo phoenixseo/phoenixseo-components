@@ -1,7 +1,7 @@
 {
     "key": "group_sdcpb_component_faq",
     "title": "FAQ",
-    "sdcpb_description": "A question-and-answer list with an optional heading.",
+    "sdcpb_description": "A question-and-answer list as a native accordion of details elements: no JavaScript, keyboard accessible.",
     "sdcpb_icon": "editor-help",
     "sdcpb_version": 1,
     "fields": [

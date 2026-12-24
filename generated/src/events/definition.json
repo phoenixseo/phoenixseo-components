@@ -1,0 +1,107 @@
+{
+    "key": "group_sdcpb_component_events",
+    "title": "Events",
+    "sdcpb_description": "A list of dates: date, title, optional time, place, description and link. The date is entered as YYYY-MM-DD and shown in the site's date format.",
+    "sdcpb_icon": "calendar-alt",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_events_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. For example Dates or What is coming up.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_events_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the list.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_events_events",
+            "label": "Events",
+            "name": "events",
+            "type": "repeater",
+            "instructions": "One event per row. The list is shown in the order you enter it.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add event",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_events_item_date",
+                    "label": "Date",
+                    "name": "date",
+                    "type": "text",
+                    "instructions": "Date as YYYY-MM-DD, for example 2026-11-14. Shown in the site's date format.",
+                    "required": 1
+                },
+                {
+                    "key": "field_sdc_events_item_time",
+                    "label": "Time",
+                    "name": "time",
+                    "type": "text",
+                    "instructions": "Optional. For example 19:00.",
+                    "required": 0
+                },
+                {
+                    "key": "field_sdc_events_item_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "required": 1
+                },
+                {
+                    "key": "field_sdc_events_item_location",
+                    "label": "Place",
+                    "name": "location",
+                    "type": "text",
+                    "instructions": "Optional. Room, address or city.",
+                    "required": 0
+                },
+                {
+                    "key": "field_sdc_events_item_description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "instructions": "Optional. One or two sentences about the event.",
+                    "required": 0,
+                    "rows": 3
+                },
+                {
+                    "key": "field_sdc_events_item_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Optional. Registration or more details.",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 42,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

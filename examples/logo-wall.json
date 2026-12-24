@@ -1,0 +1,14 @@
+{
+  "note": "A row of customer or partner logos, greyscale until hovered. The name is the alt text and stands as text when there is no logo image; each logo can link to a page.",
+  "capabilities": ["custom-markup", "repeater", "image", "theming"],
+  "data": {
+    "heading": "Customers and partners",
+    "intro": "Logos in greyscale, in colour on hover.",
+    "logos": [
+      { "logo": "/img/logo-northwind.png", "name": "Northwind" },
+      { "logo": "/img/logo-kestrel.png", "name": "Kestrel" },
+      { "logo": "/img/logo-harbor.png", "name": "Harbor" },
+      { "logo": "/img/logo-vale.png", "name": "Vale & Co" }
+    ]
+  }
+}

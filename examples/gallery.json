@@ -1,0 +1,15 @@
+{
+  "note": "A grid of images in two, three or four columns with optional captions. Every tile links to its full-size file, so no lightbox script is needed.",
+  "capabilities": ["custom-markup", "repeater", "image", "theming"],
+  "data": {
+    "heading": "A look at the work",
+    "intro": "Examples from projects and from the team.",
+    "columns": "3",
+    "images": [
+      { "image": "/img/hero.jpg", "caption": "Page header with a background photo" },
+      { "image": "/img/vinyl.jpg", "caption": "Record cover" },
+      { "image": "/img/movie.jpg", "caption": "Movie poster" },
+      { "image": "/img/series.jpg", "caption": "Series card" }
+    ]
+  }
+}

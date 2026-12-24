@@ -1,12 +1,65 @@
 {
-    "generated": "2026-12-24T10:52:52+00:00",
+    "generated": "2026-12-24T11:25:06+00:00",
     "plugin": {
         "name": "PhoenixSEO Page Builder",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "repo": "https://github.com/phoenixseo/phoenixseo-page-builder",
         "license": "GPL-2.0-or-later"
     },
     "components": [
+        {
+            "type": "callout",
+            "title": "Callout",
+            "description": "A highlighted note inside the text: information, tip or warning, with an optional heading and link.",
+            "icon": "info",
+            "version": 1,
+            "note": "A highlighted note inside the text flow: information, tip or warning chosen with a select field, with an optional heading and link. The accent colours are CSS variables.",
+            "capabilities": [
+                "custom-markup",
+                "theming"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 1,
+            "fields": [
+                {
+                    "name": "tone",
+                    "label": "Tone",
+                    "type": "select",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Sets the colour of the note. A site can override the colours in its stylesheet."
+                },
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A short title for the note."
+                },
+                {
+                    "name": "text",
+                    "label": "Text",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "The note itself. One or two sentences work best."
+                },
+                {
+                    "name": "link",
+                    "label": "Link",
+                    "type": "link",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A link to more details."
+                }
+            ],
+            "size": 325
+        },
         {
             "type": "contact",
             "title": "Contact",
@@ -83,7 +136,7 @@
                     "instructions": "Optional. Opens a map or directions; the link text is the button label."
                 }
             ],
-            "size": 1187
+            "size": 1177
         },
         {
             "type": "cta-band",
@@ -225,19 +278,114 @@
             "size": 714
         },
         {
-            "type": "faq",
-            "title": "FAQ",
-            "description": "A question-and-answer list with an optional heading.",
-            "icon": "editor-help",
+            "type": "events",
+            "title": "Events",
+            "description": "A list of dates: date, title, optional time, place, description and link. The date is entered as YYYY-MM-DD and shown in the site's date format.",
+            "icon": "calendar-alt",
             "version": 1,
-            "note": "A repeater with two subfields, printed by the generic output: an accordion of details elements that works without JavaScript.",
+            "note": "A list of dates: date as YYYY-MM-DD goes into a time element and is printed in the site's date format; title, optional time, place, description and link. Rows without title and date are skipped.",
             "capabilities": [
-                "definition-only",
+                "custom-markup",
                 "repeater",
                 "semantics"
             ],
             "files": [
                 "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example Dates or What is coming up."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the list."
+                },
+                {
+                    "name": "events",
+                    "label": "Events",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One event per row. The list is shown in the order you enter it."
+                },
+                {
+                    "name": "date",
+                    "label": "Date",
+                    "type": "text",
+                    "required": true,
+                    "level": 2,
+                    "instructions": "Date as YYYY-MM-DD, for example 2026-11-14. Shown in the site's date format."
+                },
+                {
+                    "name": "time",
+                    "label": "Time",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. For example 19:00."
+                },
+                {
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "required": true,
+                    "level": 2,
+                    "instructions": ""
+                },
+                {
+                    "name": "location",
+                    "label": "Place",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Room, address or city."
+                },
+                {
+                    "name": "description",
+                    "label": "Description",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. One or two sentences about the event."
+                },
+                {
+                    "name": "link",
+                    "label": "Link",
+                    "type": "link",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Registration or more details."
+                }
+            ],
+            "size": 959
+        },
+        {
+            "type": "faq",
+            "title": "FAQ",
+            "description": "A question-and-answer list as a native accordion of details elements: no JavaScript, keyboard accessible.",
+            "icon": "editor-help",
+            "version": 1,
+            "note": "An accordion of details elements that works without JavaScript: questions and answers, each row its own disclosure. Empty questions are skipped.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "semantics"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
                 "component.css"
             ],
             "depth": 2,
@@ -275,7 +423,7 @@
                     "instructions": ""
                 }
             ],
-            "size": 1721
+            "size": 1342
         },
         {
             "type": "feature-grid",
@@ -354,6 +502,77 @@
                 }
             ],
             "size": 2205
+        },
+        {
+            "type": "gallery",
+            "title": "Gallery",
+            "description": "A grid of images with optional captions in two, three or four columns. Clicking an image opens the full-size file.",
+            "icon": "format-gallery",
+            "version": 1,
+            "note": "A grid of images in two, three or four columns with optional captions. Every tile links to its full-size file, so no lightbox script is needed.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "image",
+                "theming"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example Impressions or Our work."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the grid."
+                },
+                {
+                    "name": "images",
+                    "label": "Images",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One image per row. The caption is optional; describe the image for screen readers."
+                },
+                {
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "required": true,
+                    "level": 2,
+                    "instructions": "Choose a landscape image from the media library."
+                },
+                {
+                    "name": "caption",
+                    "label": "Caption",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Shown under the image."
+                },
+                {
+                    "name": "columns",
+                    "label": "Columns",
+                    "type": "select",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "On narrow screens the grid drops to two and then to one column."
+                }
+            ],
+            "size": 1573
         },
         {
             "type": "hero",
@@ -440,6 +659,77 @@
                 }
             ],
             "size": 805
+        },
+        {
+            "type": "logo-wall",
+            "title": "Logo wall",
+            "description": "A row of customer or partner logos. Each logo can link to a page; the name is used as alt text and shown when there is no logo image.",
+            "icon": "awards",
+            "version": 1,
+            "note": "A row of customer or partner logos, greyscale until hovered. The name is the alt text and stands as text when there is no logo image; each logo can link to a page.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "image",
+                "theming"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example Customers or Partners."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the logos."
+                },
+                {
+                    "name": "logos",
+                    "label": "Logos",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One logo per row. Without an image the name stands as text."
+                },
+                {
+                    "name": "logo",
+                    "label": "Logo",
+                    "type": "image",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. PNG with transparent background, about 400 px wide."
+                },
+                {
+                    "name": "name",
+                    "label": "Name",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Used as alt text. Shown as text when there is no logo image."
+                },
+                {
+                    "name": "link",
+                    "label": "Link",
+                    "type": "link",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Where a click on the logo leads."
+                }
+            ],
+            "size": 780
         },
         {
             "type": "media-text",
@@ -1193,7 +1483,7 @@
                     "instructions": "Optional. Shown as a mailto link."
                 }
             ],
-            "size": 1469
+            "size": 1454
         },
         {
             "type": "testimonials",

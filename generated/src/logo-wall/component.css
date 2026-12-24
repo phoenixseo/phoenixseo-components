@@ -1,0 +1,100 @@
+/**
+ * Logo wall: a grid of logos, greyscale until hovered.
+ *
+ * The monochrome look is the default because full-colour logos of different
+ * brands rarely sit well side by side. A site that wants colour throughout
+ * sets `--sdc-logos-filter: none` on `.sdc-logos`.
+ */
+
+.sdc-logos {
+	--sdc-logos-gap: 1.5rem;
+	--sdc-logos-min: 8rem;
+	--sdc-logos-height: 3rem;
+	--sdc-logos-filter: grayscale(1);
+	--sdc-logos-opacity: 0.72;
+	--sdc-logos-rule: color-mix(in srgb, currentColor 12%, transparent);
+	--sdc-logos-surface: color-mix(in srgb, currentColor 4%, transparent);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-logos__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-logos__intro {
+	margin: 0 0 1.5rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-logos__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(var(--sdc-logos-min), 1fr));
+	gap: var(--sdc-logos-gap);
+	align-items: stretch;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sdc-logos__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	padding: 1rem;
+	border: 1px solid var(--sdc-logos-rule);
+	border-radius: 0.75rem;
+	background: var(--sdc-logos-surface);
+}
+
+.sdc-logos__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	border-radius: 0.5rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.sdc-logos__link:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary, #0f766e);
+	outline-offset: 4px;
+}
+
+.sdc-logos__image {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: var(--sdc-logos-height);
+	object-fit: contain;
+	filter: var(--sdc-logos-filter);
+	opacity: var(--sdc-logos-opacity);
+}
+
+.sdc-logos__name {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-align: center;
+	opacity: var(--sdc-logos-opacity);
+}
+
+.sdc-logos__item:hover .sdc-logos__image,
+.sdc-logos__item:focus-within .sdc-logos__image,
+.sdc-logos__item:hover .sdc-logos__name,
+.sdc-logos__item:focus-within .sdc-logos__name {
+	filter: none;
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sdc-logos__image,
+	.sdc-logos__name {
+		transition: filter 160ms ease, opacity 160ms ease;
+	}
+}

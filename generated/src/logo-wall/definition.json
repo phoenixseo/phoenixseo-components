@@ -1,0 +1,85 @@
+{
+    "key": "group_sdcpb_component_logo-wall",
+    "title": "Logo wall",
+    "sdcpb_description": "A row of customer or partner logos. Each logo can link to a page; the name is used as alt text and shown when there is no logo image.",
+    "sdcpb_icon": "awards",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_logo-wall_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. For example Customers or Partners.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_logo-wall_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the logos.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_logo-wall_logos",
+            "label": "Logos",
+            "name": "logos",
+            "type": "repeater",
+            "instructions": "One logo per row. Without an image the name stands as text.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add logo",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_logo-wall_item_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "instructions": "Optional. PNG with transparent background, about 400 px wide.",
+                    "required": 0,
+                    "return_format": "array",
+                    "preview_size": "medium"
+                },
+                {
+                    "key": "field_sdc_logo-wall_item_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "Used as alt text. Shown as text when there is no logo image.",
+                    "required": 0
+                },
+                {
+                    "key": "field_sdc_logo-wall_item_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Optional. Where a click on the logo leads.",
+                    "required": 0,
+                    "return_format": "array"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 22,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

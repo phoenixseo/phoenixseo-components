@@ -1,0 +1,60 @@
+/**
+ * Callout: a highlighted note inside the text flow in three tones.
+ *
+ * The colours are custom properties on the aside, one set per tone. A site
+ * overrides them in a single rule:
+ *
+ *     .sdc-callout { --sdc-callout-accent: #334155; }
+ *
+ * The accent is the rule on the left and the link colour; the text keeps the
+ * page's own colour, so contrast stays what the theme already guarantees.
+ */
+
+.sdc-callout {
+	--sdc-callout-accent: #1d4ed8;
+	--sdc-callout-surface: color-mix(in srgb, var(--sdc-callout-accent) 8%, transparent);
+	--sdc-callout-radius: 0.75rem;
+
+	margin: 0 0 2rem;
+	padding: 1.1rem 1.25rem;
+	border-left: 4px solid var(--sdc-callout-accent);
+	border-radius: var(--sdc-callout-radius);
+	background: var(--sdc-callout-surface);
+}
+
+.sdc-callout--tip {
+	--sdc-callout-accent: #0f766e;
+}
+
+.sdc-callout--warning {
+	--sdc-callout-accent: #b45309;
+}
+
+.sdc-callout__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.35;
+}
+
+.sdc-callout__text {
+	margin: 0.4rem 0 0;
+	line-height: 1.6;
+}
+
+.sdc-callout__title + .sdc-callout__text {
+	margin-top: 0.35rem;
+}
+
+.sdc-callout__actions {
+	margin: 0.6rem 0 0;
+}
+
+.sdc-callout__link {
+	color: var(--sdc-callout-accent);
+	font-weight: 600;
+}
+
+.sdc-callout__link:focus-visible {
+	outline: 2px solid var(--sdc-callout-accent);
+	outline-offset: 3px;
+}
