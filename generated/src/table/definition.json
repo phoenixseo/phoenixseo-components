@@ -1,0 +1,106 @@
+{
+    "key": "group_sdcpb_component_table",
+    "title": "Table",
+    "sdcpb_description": "A data table with column headings and a caption, scrolling sideways on narrow screens.",
+    "sdcpb_icon": "editor-table",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_table_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. Sits above the table.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_table_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the table.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_table_caption",
+            "label": "Caption",
+            "name": "caption",
+            "type": "text",
+            "instructions": "Optional. Shown above the table and read out by screen readers — say what the table lists.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_table_headers",
+            "label": "Column headings",
+            "name": "headers",
+            "type": "repeater",
+            "instructions": "One heading per column, left to right. Leave empty for a table without a header row.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add column",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_table_header_label",
+                    "label": "Heading",
+                    "name": "label",
+                    "type": "text",
+                    "required": 1
+                }
+            ]
+        },
+        {
+            "key": "field_sdc_table_rows",
+            "label": "Rows",
+            "name": "rows",
+            "type": "repeater",
+            "instructions": "One row per entry. Each row holds its own list of cells, left to right.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add row",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_table_row_cells",
+                    "label": "Cells",
+                    "name": "cells",
+                    "type": "repeater",
+                    "instructions": "One cell per column, in the same order as the headings.",
+                    "required": 0,
+                    "layout": "table",
+                    "button_label": "Add cell",
+                    "sub_fields": [
+                        {
+                            "key": "field_sdc_table_row_cells_text",
+                            "label": "Cell",
+                            "name": "text",
+                            "type": "text",
+                            "required": 1
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 45,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

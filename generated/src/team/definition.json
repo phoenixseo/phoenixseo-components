@@ -1,0 +1,99 @@
+{
+    "key": "group_sdcpb_component_team",
+    "title": "Team",
+    "sdcpb_description": "A grid of people: a photo or their initials, name, role and contact details.",
+    "sdcpb_icon": "groups",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_team_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. For example \"The people behind it\".",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_team_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the cards.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_team_members",
+            "label": "Members",
+            "name": "members",
+            "type": "repeater",
+            "instructions": "One person per row. Without a photo the card shows the initials.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add person",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_team_member_photo",
+                    "label": "Photo",
+                    "name": "photo",
+                    "type": "image",
+                    "instructions": "Optional. Square or portrait photo.",
+                    "required": 0,
+                    "return_format": "array",
+                    "preview_size": "medium"
+                },
+                {
+                    "key": "field_sdc_team_member_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1
+                },
+                {
+                    "key": "field_sdc_team_member_role",
+                    "label": "Role",
+                    "name": "role",
+                    "type": "text",
+                    "instructions": "Optional. What the person does, e.g. \"Project lead\".",
+                    "required": 0
+                },
+                {
+                    "key": "field_sdc_team_member_phone",
+                    "label": "Phone",
+                    "name": "phone",
+                    "type": "text",
+                    "instructions": "Optional. Shown as a click-to-call link.",
+                    "required": 0
+                },
+                {
+                    "key": "field_sdc_team_member_email",
+                    "label": "Email",
+                    "name": "email",
+                    "type": "email",
+                    "instructions": "Optional. Shown as a mailto link.",
+                    "required": 0
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 35,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

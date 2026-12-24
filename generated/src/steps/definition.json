@@ -1,0 +1,75 @@
+{
+    "key": "group_sdcpb_component_steps",
+    "title": "Steps",
+    "sdcpb_description": "A process as a numbered list: a heading, an optional intro and short steps with a title and a text.",
+    "sdcpb_icon": "editor-ol",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_steps_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. Leave empty to start with the list.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_steps_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the steps.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_steps_items",
+            "label": "Steps",
+            "name": "items",
+            "type": "repeater",
+            "instructions": "One step per row. The order here is the order on the page; the numbers come from the list, not from the text.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add step",
+            "sub_fields": [
+                {
+                    "key": "field_sdc_steps_item_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Two to four words, without a number in front.",
+                    "required": 1
+                },
+                {
+                    "key": "field_sdc_steps_item_text",
+                    "label": "Text",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "Optional. One or two sentences on what happens in this step.",
+                    "required": 0,
+                    "rows": 2
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 25,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

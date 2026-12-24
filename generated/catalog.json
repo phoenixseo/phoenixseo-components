@@ -1,12 +1,90 @@
 {
-    "generated": "2026-11-21T18:03:19+00:00",
+    "generated": "2026-12-24T10:52:52+00:00",
     "plugin": {
         "name": "PhoenixSEO Page Builder",
-        "version": "0.3.1",
+        "version": "0.4.0",
         "repo": "https://github.com/phoenixseo/phoenixseo-page-builder",
         "license": "GPL-2.0-or-later"
     },
     "components": [
+        {
+            "type": "contact",
+            "title": "Contact",
+            "description": "A contact block: address, phone, email, opening hours and an optional route link.",
+            "icon": "phone",
+            "version": 1,
+            "note": "Address, phone, email and opening hours as cards, each printed only when filled. Phone and email become direct links; the route is a plain link and no map gets embedded.",
+            "capabilities": [
+                "custom-markup",
+                "semantics",
+                "theming"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 1,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example \"Get in touch\"."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the details."
+                },
+                {
+                    "name": "address",
+                    "label": "Address",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Street, postcode and town, one line each."
+                },
+                {
+                    "name": "phone",
+                    "label": "Phone",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Written as it should be read, e.g. +49 451 123 456. Rendered as click-to-call."
+                },
+                {
+                    "name": "email",
+                    "label": "Email",
+                    "type": "email",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Rendered as a mailto link."
+                },
+                {
+                    "name": "hours",
+                    "label": "Opening hours",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One entry per line, e.g. Mon to Fri, 8 am to 4 pm."
+                },
+                {
+                    "name": "route",
+                    "label": "Route link",
+                    "type": "link",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Opens a map or directions; the link text is the button label."
+                }
+            ],
+            "size": 1187
+        },
         {
             "type": "cta-band",
             "title": "Action band",
@@ -75,6 +153,76 @@
                 }
             ],
             "size": 633
+        },
+        {
+            "type": "downloads",
+            "title": "Downloads",
+            "description": "A list of files with a title, an optional description, and type and size read from the attachment.",
+            "icon": "download",
+            "version": 1,
+            "note": "A list of files with an optional description. The file type is read from the attachment URL; size is shown when the attachment is in the media library.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "file"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example \"Brochures and forms\"."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the list."
+                },
+                {
+                    "name": "files",
+                    "label": "Files",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One file per row. Without a title the link carries the file name from the media library."
+                },
+                {
+                    "name": "file",
+                    "label": "File",
+                    "type": "file",
+                    "required": true,
+                    "level": 2,
+                    "instructions": "Pick a file from the media library."
+                },
+                {
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Replaces the file name as the link text."
+                },
+                {
+                    "name": "description",
+                    "label": "Description",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. One line under the title."
+                }
+            ],
+            "size": 714
         },
         {
             "type": "faq",
@@ -210,18 +358,30 @@
         {
             "type": "hero",
             "title": "Hero",
-            "description": "A page header with heading, subline and an optional call to action.",
+            "description": "A page header with background image, overlay colour and opacity, a small line, a heading, a text and up to two buttons.",
             "icon": "cover-image",
             "version": 1,
-            "note": "The minimum: a definition and nothing else. The plugin prints the fields generically, which is enough for a heading, a paragraph and a button.",
+            "note": "A practical page header: background image with an overlay colour and opacity, a small line above the heading, a text and up to two buttons. Without an image the band paints the overlay colour alone.",
             "capabilities": [
-                "definition-only"
+                "custom-markup",
+                "theming",
+                "image"
             ],
             "files": [
-                "definition.json"
+                "definition.json",
+                "render.php",
+                "component.css"
             ],
             "depth": 1,
             "fields": [
+                {
+                    "name": "eyebrow",
+                    "label": "Small text",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One short line above the heading, e.g. the service or the promise."
+                },
                 {
                     "name": "heading",
                     "label": "Heading",
@@ -232,7 +392,7 @@
                 },
                 {
                     "name": "subline",
-                    "label": "Subline",
+                    "label": "Text",
                     "type": "textarea",
                     "required": false,
                     "level": 1,
@@ -240,14 +400,116 @@
                 },
                 {
                     "name": "cta",
-                    "label": "Call to action",
+                    "label": "First button",
                     "type": "link",
                     "required": false,
                     "level": 1,
-                    "instructions": "Optional. Link text and target in one field."
+                    "instructions": "Optional. The main action. The link text is the button label."
+                },
+                {
+                    "name": "secondary",
+                    "label": "Second button",
+                    "type": "link",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A second action, drawn as an outlined button next to the first."
+                },
+                {
+                    "name": "image",
+                    "label": "Background image",
+                    "type": "image",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A wide photo, at least 1600 px. Without one, the band uses the overlay colour alone."
+                },
+                {
+                    "name": "overlay_color",
+                    "label": "Overlay colour",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "A hex colour such as #0f172a. Leave empty for the default. It tints the image and keeps the text readable."
+                },
+                {
+                    "name": "overlay_alpha",
+                    "label": "Overlay opacity",
+                    "type": "number",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "From 0 to 100 percent: how strongly the overlay colour covers the image. 60 is a good default for text over a photo. Ignored without an image."
                 }
             ],
-            "size": 578
+            "size": 805
+        },
+        {
+            "type": "media-text",
+            "title": "Media & text",
+            "description": "A picture beside a block of text, with an optional small line and a button. The image can sit on either side.",
+            "icon": "format-image",
+            "version": 1,
+            "note": "A picture beside a text block, with a small line above the heading and a button. The image side is a select field; without an image the text takes the full width.",
+            "capabilities": [
+                "custom-markup",
+                "image",
+                "theming"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 1,
+            "fields": [
+                {
+                    "name": "eyebrow",
+                    "label": "Small text",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One short line above the heading."
+                },
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": true,
+                    "level": 1,
+                    "instructions": "The main statement of this section."
+                },
+                {
+                    "name": "text",
+                    "label": "Text",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Two to four sentences beside the picture."
+                },
+                {
+                    "name": "link",
+                    "label": "Button",
+                    "type": "link",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A link to the next page; the link text is the button label."
+                },
+                {
+                    "name": "image",
+                    "label": "Image",
+                    "type": "image",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. A landscape photo, at least 1200 px wide. Without one the text takes the full width."
+                },
+                {
+                    "name": "image_side",
+                    "label": "Image side",
+                    "type": "select",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "On narrow screens the image always moves above the text."
+                }
+            ],
+            "size": 672
         },
         {
             "type": "movie",
@@ -698,6 +960,240 @@
                 }
             ],
             "size": 888
+        },
+        {
+            "type": "steps",
+            "title": "Steps",
+            "description": "A process as a numbered list: a heading, an optional intro and short steps with a title and a text.",
+            "icon": "editor-ol",
+            "version": 1,
+            "note": "A process as a numbered list. The numbers come from a CSS counter on the ol — insert a step and everything after it renumbers itself.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "semantics"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Leave empty to start with the list."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the steps."
+                },
+                {
+                    "name": "items",
+                    "label": "Steps",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One step per row. The order here is the order on the page; the numbers come from the list, not from the text."
+                },
+                {
+                    "name": "title",
+                    "label": "Title",
+                    "type": "text",
+                    "required": true,
+                    "level": 2,
+                    "instructions": "Two to four words, without a number in front."
+                },
+                {
+                    "name": "text",
+                    "label": "Text",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. One or two sentences on what happens in this step."
+                }
+            ],
+            "size": 719
+        },
+        {
+            "type": "table",
+            "title": "Table",
+            "description": "A data table with column headings and a caption, scrolling sideways on narrow screens.",
+            "icon": "editor-table",
+            "version": 1,
+            "note": "A data table with column headings, a caption and a named scroll area that becomes focusable. Rows hold a repeater of cells.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "semantics"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 3,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Sits above the table."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the table."
+                },
+                {
+                    "name": "caption",
+                    "label": "Caption",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. Shown above the table and read out by screen readers — say what the table lists."
+                },
+                {
+                    "name": "headers",
+                    "label": "Column headings",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One heading per column, left to right. Leave empty for a table without a header row."
+                },
+                {
+                    "name": "label",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": true,
+                    "level": 2,
+                    "instructions": ""
+                },
+                {
+                    "name": "rows",
+                    "label": "Rows",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One row per entry. Each row holds its own list of cells, left to right."
+                },
+                {
+                    "name": "cells",
+                    "label": "Cells",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "One cell per column, in the same order as the headings."
+                },
+                {
+                    "name": "text",
+                    "label": "Cell",
+                    "type": "text",
+                    "required": true,
+                    "level": 3,
+                    "instructions": ""
+                }
+            ],
+            "size": 765
+        },
+        {
+            "type": "team",
+            "title": "Team",
+            "description": "A grid of people: a photo or their initials, name, role and contact details.",
+            "icon": "groups",
+            "version": 1,
+            "note": "A grid of people. Without a photo a card shows the initials of the name; phone and email become links.",
+            "capabilities": [
+                "custom-markup",
+                "repeater",
+                "image"
+            ],
+            "files": [
+                "definition.json",
+                "render.php",
+                "component.css"
+            ],
+            "depth": 2,
+            "fields": [
+                {
+                    "name": "heading",
+                    "label": "Heading",
+                    "type": "text",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. For example \"The people behind it\"."
+                },
+                {
+                    "name": "intro",
+                    "label": "Intro",
+                    "type": "textarea",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "Optional. One or two sentences above the cards."
+                },
+                {
+                    "name": "members",
+                    "label": "Members",
+                    "type": "repeater",
+                    "required": false,
+                    "level": 1,
+                    "instructions": "One person per row. Without a photo the card shows the initials."
+                },
+                {
+                    "name": "photo",
+                    "label": "Photo",
+                    "type": "image",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Square or portrait photo."
+                },
+                {
+                    "name": "name",
+                    "label": "Name",
+                    "type": "text",
+                    "required": true,
+                    "level": 2,
+                    "instructions": ""
+                },
+                {
+                    "name": "role",
+                    "label": "Role",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. What the person does, e.g. \"Project lead\"."
+                },
+                {
+                    "name": "phone",
+                    "label": "Phone",
+                    "type": "text",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Shown as a click-to-call link."
+                },
+                {
+                    "name": "email",
+                    "label": "Email",
+                    "type": "email",
+                    "required": false,
+                    "level": 2,
+                    "instructions": "Optional. Shown as a mailto link."
+                }
+            ],
+            "size": 1469
         },
         {
             "type": "testimonials",

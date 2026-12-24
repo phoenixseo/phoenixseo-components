@@ -1,0 +1,89 @@
+{
+    "key": "group_sdcpb_component_contact",
+    "title": "Contact",
+    "sdcpb_description": "A contact block: address, phone, email, opening hours and an optional route link.",
+    "sdcpb_icon": "phone",
+    "sdcpb_version": 1,
+    "fields": [
+        {
+            "key": "field_sdc_contact_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "instructions": "Optional. For example \"Get in touch\".",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_contact_intro",
+            "label": "Intro",
+            "name": "intro",
+            "type": "textarea",
+            "instructions": "Optional. One or two sentences above the details.",
+            "required": 0,
+            "rows": 2,
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_sdc_contact_address",
+            "label": "Address",
+            "name": "address",
+            "type": "textarea",
+            "instructions": "Optional. Street, postcode and town, one line each.",
+            "required": 0,
+            "rows": 3
+        },
+        {
+            "key": "field_sdc_contact_phone",
+            "label": "Phone",
+            "name": "phone",
+            "type": "text",
+            "instructions": "Optional. Written as it should be read, e.g. +49 451 123 456. Rendered as click-to-call.",
+            "required": 0
+        },
+        {
+            "key": "field_sdc_contact_email",
+            "label": "Email",
+            "name": "email",
+            "type": "email",
+            "instructions": "Optional. Rendered as a mailto link.",
+            "required": 0
+        },
+        {
+            "key": "field_sdc_contact_hours",
+            "label": "Opening hours",
+            "name": "hours",
+            "type": "textarea",
+            "instructions": "Optional. One entry per line, e.g. Mon to Fri, 8 am to 4 pm.",
+            "required": 0,
+            "rows": 3
+        },
+        {
+            "key": "field_sdc_contact_route",
+            "label": "Route link",
+            "name": "route",
+            "type": "link",
+            "instructions": "Optional. Opens a map or directions; the link text is the button label.",
+            "required": 0,
+            "return_format": "array"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "sdcpb_component",
+                "operator": "==",
+                "value": "1"
+            }
+        ]
+    ],
+    "menu_order": 65,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": ""
+}

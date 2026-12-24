@@ -1,0 +1,12 @@
+{
+  "note": "A picture beside a text block, with a small line above the heading and a button. The image side is a select field; without an image the text takes the full width.",
+  "capabilities": ["custom-markup", "image", "theming"],
+  "data": {
+    "eyebrow": "Service",
+    "heading": "Advice that fits your team",
+    "text": "We look at how you work before we recommend anything. What comes back is a plan your team can carry on their own.",
+    "link": { "title": "Read more", "url": "#service", "target": "" },
+    "image": "/img/hero.jpg",
+    "image_side": "left"
+  }
+}

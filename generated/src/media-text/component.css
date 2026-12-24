@@ -1,0 +1,97 @@
+/**
+ * Media & text: a picture beside a text column.
+ *
+ * Two columns only when a picture is there (`:has()`); otherwise the text
+ * runs the full width. The select field sets one modifier class that flips
+ * the order, and on narrow screens the picture always comes first.
+ */
+
+.sdc-media-text {
+	--sdc-mt-gap: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+	--sdc-mt-accent: var(--wp--preset--color--primary, #0f766e);
+	--sdc-mt-accent-fg: var(--wp--preset--color--base, #ffffff);
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sdc-mt-gap);
+	align-items: center;
+	margin: 0 0 2rem;
+}
+
+.sdc-media-text:has(.sdc-media-text__media) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sdc-media-text__body {
+	min-width: 0;
+}
+
+.sdc-media-text__eyebrow {
+	margin: 0 0 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.sdc-media-text__heading {
+	margin: 0;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-media-text__text {
+	margin: 0.75rem 0 0;
+	max-width: 54ch;
+	line-height: 1.65;
+}
+
+.sdc-media-text__actions {
+	margin: 1.25rem 0 0;
+}
+
+.sdc-media-text__button {
+	display: inline-block;
+	padding: 0.75em 1.35em;
+	border-radius: 999px;
+	background: var(--sdc-mt-accent);
+	color: var(--sdc-mt-accent-fg);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.sdc-media-text__button:hover {
+	filter: brightness(0.94);
+}
+
+.sdc-media-text__button:focus-visible {
+	outline: 2px solid var(--sdc-mt-accent);
+	outline-offset: 3px;
+}
+
+.sdc-media-text__media {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 1rem;
+}
+
+.sdc-media-text__image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.sdc-media-text--image-left .sdc-media-text__media {
+	order: -1;
+}
+
+@media (max-width: 48rem) {
+	.sdc-media-text:has(.sdc-media-text__media) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sdc-media-text__media {
+		order: -1;
+	}
+}

@@ -1,10 +1,20 @@
 {
     "key": "group_sdcpb_component_hero",
     "title": "Hero",
-    "sdcpb_description": "A page header with heading, subline and an optional call to action.",
+    "sdcpb_description": "A page header with background image, overlay colour and opacity, a small line, a heading, a text and up to two buttons.",
     "sdcpb_icon": "cover-image",
     "sdcpb_version": 1,
     "fields": [
+        {
+            "key": "field_sdc_hero_eyebrow",
+            "label": "Small text",
+            "name": "eyebrow",
+            "type": "text",
+            "instructions": "Optional. One short line above the heading, e.g. the service or the promise.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": ""
+        },
         {
             "key": "field_sdc_hero_heading",
             "label": "Heading",
@@ -17,7 +27,7 @@
         },
         {
             "key": "field_sdc_hero_subline",
-            "label": "Subline",
+            "label": "Text",
             "name": "subline",
             "type": "textarea",
             "instructions": "Optional. One or two sentences that frame the heading.",
@@ -28,12 +38,54 @@
         },
         {
             "key": "field_sdc_hero_cta",
-            "label": "Call to action",
+            "label": "First button",
             "name": "cta",
             "type": "link",
-            "instructions": "Optional. Link text and target in one field.",
+            "instructions": "Optional. The main action. The link text is the button label.",
             "required": 0,
             "return_format": "array"
+        },
+        {
+            "key": "field_sdc_hero_secondary",
+            "label": "Second button",
+            "name": "secondary",
+            "type": "link",
+            "instructions": "Optional. A second action, drawn as an outlined button next to the first.",
+            "required": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_sdc_hero_image",
+            "label": "Background image",
+            "name": "image",
+            "type": "image",
+            "instructions": "Optional. A wide photo, at least 1600 px. Without one, the band uses the overlay colour alone.",
+            "required": 0,
+            "return_format": "array",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_sdc_hero_overlay_color",
+            "label": "Overlay colour",
+            "name": "overlay_color",
+            "type": "text",
+            "instructions": "A hex colour such as #0f172a. Leave empty for the default. It tints the image and keeps the text readable.",
+            "required": 0,
+            "default_value": "#0f172a",
+            "placeholder": "#0f172a"
+        },
+        {
+            "key": "field_sdc_hero_overlay_alpha",
+            "label": "Overlay opacity",
+            "name": "overlay_alpha",
+            "type": "number",
+            "instructions": "From 0 to 100 percent: how strongly the overlay colour covers the image. 60 is a good default for text over a photo. Ignored without an image.",
+            "required": 0,
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "default_value": "60",
+            "append": "%"
         }
     ],
     "location": [

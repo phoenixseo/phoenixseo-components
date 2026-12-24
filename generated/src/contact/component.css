@@ -1,0 +1,98 @@
+/**
+ * Contact: address, phone, email and opening hours as cards, plus a route link.
+ *
+ * Each detail is its own card inside a fluid grid; the view prints a card
+ * only when its field has a value. A site overrides the button colour with
+ * `--sdc-contact-accent`.
+ */
+
+.sdc-contact {
+	--sdc-contact-rule: color-mix(in srgb, currentColor 15%, transparent);
+	--sdc-contact-surface: color-mix(in srgb, currentColor 4%, transparent);
+	--sdc-contact-accent: var(--wp--preset--color--primary, #0f766e);
+	--sdc-contact-accent-fg: var(--wp--preset--color--base, #ffffff);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-contact__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-contact__intro {
+	margin: 0 0 1.5rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-contact__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	gap: 1.25rem;
+}
+
+.sdc-contact__block {
+	padding: 1.25rem;
+	border: 1px solid var(--sdc-contact-rule);
+	border-radius: 0.75rem;
+	background: var(--sdc-contact-surface);
+}
+
+.sdc-contact__label {
+	margin: 0 0 0.4rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.sdc-contact__value {
+	margin: 0;
+	font-style: normal;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.sdc-contact__value a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+.sdc-contact__value a:hover,
+.sdc-contact__value a:focus-visible {
+	text-decoration-thickness: 2px;
+}
+
+.sdc-contact__value a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: 0.15em;
+}
+
+.sdc-contact__route {
+	margin: 1.25rem 0 0;
+}
+
+.sdc-contact__button {
+	display: inline-block;
+	padding: 0.75em 1.35em;
+	border-radius: 999px;
+	background: var(--sdc-contact-accent);
+	color: var(--sdc-contact-accent-fg);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.sdc-contact__button:hover {
+	filter: brightness(0.94);
+}
+
+.sdc-contact__button:focus-visible {
+	outline: 2px solid var(--sdc-contact-accent);
+	outline-offset: 3px;
+}

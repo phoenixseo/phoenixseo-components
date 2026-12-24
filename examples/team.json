@@ -1,0 +1,13 @@
+{
+  "note": "A grid of people. Without a photo a card shows the initials of the name; phone and email become links.",
+  "capabilities": ["custom-markup", "repeater", "image"],
+  "data": {
+    "heading": "The people behind it",
+    "intro": "Reach the person who is responsible for your project.",
+    "members": [
+      { "name": "Sabine Müller", "role": "Director", "phone": "+49 451 123 456", "email": "sabine.mueller@example.org" },
+      { "name": "Tom Berger", "role": "Project lead", "phone": "+49 451 123 457", "email": "tom.berger@example.org" },
+      { "name": "Lena Koch", "role": "Support", "phone": "", "email": "lena.koch@example.org" }
+    ]
+  }
+}

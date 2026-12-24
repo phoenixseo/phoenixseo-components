@@ -1,0 +1,12 @@
+{
+  "note": "A list of files with an optional description. The file type is read from the attachment URL; size is shown when the attachment is in the media library.",
+  "capabilities": ["custom-markup", "repeater", "file"],
+  "data": {
+    "heading": "Downloads",
+    "intro": "The documents are ready as direct links.",
+    "files": [
+      { "file": "https://example.org/preisliste-2026.pdf", "title": "Price list 2026", "description": "Every service and price as a PDF." },
+      { "file": "https://example.org/anmeldeformular.pdf", "title": "Registration form", "description": "Fill it in and send it back." }
+    ]
+  }
+}

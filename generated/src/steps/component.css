@@ -1,0 +1,86 @@
+/**
+ * Steps: an ordered list rendered as numbered cards.
+ *
+ * The number is a CSS counter on the list — no number lives in the field
+ * text. A site overrides the badge colour by setting `--sdc-steps-accent`.
+ */
+
+.sdc-steps {
+	--sdc-steps-gap: 1.25rem;
+	--sdc-steps-accent: var(--wp--preset--color--primary, #0f766e);
+	--sdc-steps-accent-fg: var(--wp--preset--color--base, #ffffff);
+	--sdc-steps-rule: color-mix(in srgb, currentColor 15%, transparent);
+	--sdc-steps-surface: color-mix(in srgb, currentColor 4%, transparent);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-steps__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-steps__intro {
+	margin: 0 0 1.75rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-steps__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: var(--sdc-steps-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: sdc-step;
+}
+
+.sdc-steps__item {
+	position: relative;
+	padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+	border: 1px solid var(--sdc-steps-rule);
+	border-radius: 0.75rem;
+	background: var(--sdc-steps-surface);
+}
+
+.sdc-steps__item::before {
+	counter-increment: sdc-step;
+	content: counter(sdc-step);
+	position: absolute;
+	left: 1.25rem;
+	top: 1.25rem;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 999px;
+	background: var(--sdc-steps-accent);
+	color: var(--sdc-steps-accent-fg);
+	font-size: 0.9375rem;
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.sdc-steps__title {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.35;
+}
+
+.sdc-steps__text {
+	margin: 0.4rem 0 0;
+	line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sdc-steps__item {
+		transition: border-color 120ms ease;
+	}
+
+	.sdc-steps__item:hover {
+		border-color: color-mix(in srgb, currentColor 30%, transparent);
+	}
+}

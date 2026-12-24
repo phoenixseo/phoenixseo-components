@@ -1,0 +1,13 @@
+{
+  "note": "Address, phone, email and opening hours as cards, each printed only when filled. Phone and email become direct links; the route is a plain link and no map gets embedded.",
+  "capabilities": ["custom-markup", "semantics", "theming"],
+  "data": {
+    "heading": "Contact",
+    "intro": "Questions? Call us or write to us.",
+    "address": "Musterstraße 1\n23552 Lübeck",
+    "phone": "+49 451 123 456",
+    "email": "kontakt@example.org",
+    "hours": "Mon to Fri, 8 am to 4 pm\nSat 9 am to 12 pm",
+    "route": { "title": "Open directions", "url": "#contact", "target": "" }
+  }
+}

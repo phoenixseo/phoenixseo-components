@@ -1,0 +1,82 @@
+/**
+ * Downloads: a list of files with title, file details and description.
+ *
+ * The meta line (type · size) is read from the attachment in the view; the
+ * stylesheet only quiets it and keeps long file names from pushing the card
+ * sideways.
+ */
+
+.sdc-downloads {
+	--sdc-dl-rule: color-mix(in srgb, currentColor 15%, transparent);
+	--sdc-dl-surface: color-mix(in srgb, currentColor 4%, transparent);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-downloads__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-downloads__intro {
+	margin: 0 0 1.25rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-downloads__list {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sdc-downloads__item {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--sdc-dl-rule);
+	border-radius: 0.75rem;
+	background: var(--sdc-dl-surface);
+}
+
+.sdc-downloads__link {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+	overflow-wrap: anywhere;
+}
+
+.sdc-downloads__link:hover,
+.sdc-downloads__link:focus-visible {
+	text-decoration-thickness: 2px;
+}
+
+.sdc-downloads__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: 0.15em;
+}
+
+.sdc-downloads__meta {
+	margin: 0.25rem 0 0;
+	font-size: 0.8125rem;
+	letter-spacing: 0.05em;
+}
+
+.sdc-downloads__description {
+	margin: 0.35rem 0 0;
+	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.sdc-downloads__item {
+		transition: border-color 120ms ease;
+	}
+
+	.sdc-downloads__item:hover {
+		border-color: color-mix(in srgb, currentColor 30%, transparent);
+	}
+}

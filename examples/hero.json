@@ -1,9 +1,14 @@
 {
-  "note": "The minimum: a definition and nothing else. The plugin prints the fields generically, which is enough for a heading, a paragraph and a button.",
-  "capabilities": ["definition-only"],
+  "note": "A practical page header: background image with an overlay colour and opacity, a small line above the heading, a text and up to two buttons. Without an image the band paints the overlay colour alone.",
+  "capabilities": ["custom-markup", "theming", "image"],
   "data": {
+    "eyebrow": "PhoenixSEO Page Builder",
     "heading": "Build pages without digging through the theme",
     "subline": "Every component brings its own fields, its own markup and its own styles. What an editor sees is what the page ships — the same markup, not a mock-up.",
-    "cta": { "title": "Browse the components", "url": "#components", "target": "" }
+    "cta": { "title": "Browse the components", "url": "#components", "target": "" },
+    "secondary": { "title": "Read the docs", "url": "/docs/", "target": "" },
+    "image": "/img/hero.jpg",
+    "overlay_color": "#0f172a",
+    "overlay_alpha": 60
   }
 }

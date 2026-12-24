@@ -1,0 +1,15 @@
+{
+  "note": "A data table with column headings, a caption and a named scroll area that becomes focusable. Rows hold a repeater of cells.",
+  "capabilities": ["custom-markup", "repeater", "semantics"],
+  "data": {
+    "heading": "Services and prices",
+    "intro": "All prices are examples, net.",
+    "caption": "Services and prices at a glance",
+    "headers": [ { "label": "Service" }, { "label": "Scope" }, { "label": "Price" } ],
+    "rows": [
+      { "cells": [ { "text": "First call" }, { "text": "60 minutes" }, { "text": "free" } ] },
+      { "cells": [ { "text": "Audit" }, { "text": "2 days" }, { "text": "from 1,900 €" } ] },
+      { "cells": [ { "text": "Retainer" }, { "text": "monthly" }, { "text": "from 690 €" } ] }
+    ]
+  }
+}

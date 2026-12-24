@@ -1,0 +1,13 @@
+{
+  "note": "A process as a numbered list. The numbers come from a CSS counter on the ol — insert a step and everything after it renumbers itself.",
+  "capabilities": ["custom-markup", "repeater", "semantics"],
+  "data": {
+    "heading": "How the work is done",
+    "intro": "Three steps from the first call to the handover.",
+    "items": [
+      { "title": "First call", "text": "We agree on the goal and the scope — 30 minutes, no documents needed." },
+      { "title": "Plan", "text": "You get a schedule with dates and who does what." },
+      { "title": "Handover", "text": "Every document goes to your team, including a walkthrough." }
+    ]
+  }
+}

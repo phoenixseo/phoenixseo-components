@@ -1,0 +1,69 @@
+/**
+ * Table: data with column headings, scrolling sideways when it has to.
+ *
+ * The scroll container is focusable and named (in the markup), so a keyboard
+ * user can reach the columns a phone would cut off. Borders are soft lines
+ * mixed from the text colour, so the table fits light and dark themes.
+ */
+
+.sdc-table {
+	--sdc-table-rule: color-mix(in srgb, currentColor 15%, transparent);
+	--sdc-table-head: color-mix(in srgb, currentColor 6%, transparent);
+
+	margin: 0 0 2rem;
+}
+
+.sdc-table__heading {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+	line-height: 1.2;
+}
+
+.sdc-table__intro {
+	margin: 0 0 1.25rem;
+	max-width: 60ch;
+	line-height: 1.6;
+}
+
+.sdc-table__scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--sdc-table-rule);
+	border-radius: 0.75rem;
+}
+
+.sdc-table__scroll:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.sdc-table__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.sdc-table__caption {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.sdc-table__table th,
+.sdc-table__table td {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 1px solid var(--sdc-table-rule);
+	line-height: 1.5;
+}
+
+.sdc-table__table thead th {
+	background: var(--sdc-table-head);
+	font-weight: 600;
+}
+
+.sdc-table__table tbody tr:last-child td {
+	border-bottom: 0;
+}
